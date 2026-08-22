@@ -14,6 +14,7 @@ from gradio.i18n import I18nData
 
 if TYPE_CHECKING:
     from gradio.components import Timer
+    from gradio.events import Dependency
 
 
 @document()
@@ -23,6 +24,52 @@ class Button(Component):
     """
 
     EVENTS = [Events.change, Events.click]
+
+    if TYPE_CHECKING:
+
+        def click(
+            self,
+            fn: Callable[..., Any] | None = None,
+            inputs: Component | Sequence[Component] | set[Component] | None = None,
+            outputs: Component | Sequence[Component] | None = None,
+            api_name: str | None | Literal[False] = None,
+            scroll_to_output: bool = False,
+            show_progress: Literal["full", "minimal", "hidden"] = "full",
+            queue: bool | None = None,
+            batch: bool = False,
+            max_batch_size: int = 4,
+            preprocess: bool = True,
+            postprocess: bool = True,
+            cancels: dict[str, Any] | list[dict[str, Any]] | None = None,
+            every: Timer | float | None = None,
+            trigger_mode: Literal["once", "multiple", "always_last"] | None = None,
+            js: str | None = None,
+            concurrency_limit: int | Literal["default"] | None = "default",
+            concurrency_id: str | None = None,
+            show_api: bool = True,
+        ) -> Dependency: ...
+
+        def change(
+            self,
+            fn: Callable[..., Any] | None = None,
+            inputs: Component | Sequence[Component] | set[Component] | None = None,
+            outputs: Component | Sequence[Component] | None = None,
+            api_name: str | None | Literal[False] = None,
+            scroll_to_output: bool = False,
+            show_progress: Literal["full", "minimal", "hidden"] = "full",
+            queue: bool | None = None,
+            batch: bool = False,
+            max_batch_size: int = 4,
+            preprocess: bool = True,
+            postprocess: bool = True,
+            cancels: dict[str, Any] | list[dict[str, Any]] | None = None,
+            every: Timer | float | None = None,
+            trigger_mode: Literal["once", "multiple", "always_last"] | None = None,
+            js: str | None = None,
+            concurrency_limit: int | Literal["default"] | None = "default",
+            concurrency_id: str | None = None,
+            show_api: bool = True,
+        ) -> Dependency: ...
 
     def __init__(
         self,
